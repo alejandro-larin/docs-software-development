@@ -24,6 +24,12 @@ A personas que empiezan en el mundo del desarrollo de software y quieren entende
   - [Lenguajes de Alto Nivel](#lenguajes-de-alto-nivel)
   - [Compiladores e intérpretes](#compiladores-e-intérpretes)
   - [Paradigmas de los lenguajes](#paradigmas-de-los-lenguajes)
+- [Principios y Filosofías del Arte de Desarrollar Software](#principios-y-filosofías-del-arte-de-desarrollar-software)
+  - [Filosofías](#filosofías)
+  - [Principios](#principios)
+  - [Open Source](#open-source)
+  - [Private Software](#private-software)
+  - [Licencias](#licencias)
 
 ## 🗣️ Lenguajes de programación
 
@@ -211,4 +217,83 @@ Un paradigma es una forma de pensar y estructurar el código. Los principales:
   ```
 
 Saber identificar y combinar paradigmas ayuda a escribir código más claro y mantenible, ya que cada uno resuelve mejor determinados problemas.
+
+## 🧠 Principios y Filosofías del Arte de Desarrollar Software
+
+Desarrollar software de calidad no es solo escribir código que funcione: también es escribirlo de forma clara, mantenible y con intención. En esta sección se ven las ideas y normas que guían a los buenos desarrolladores.
+
+### 💭 Filosofías
+
+Son actitudes y consejos generales a la hora de abordar el código.
+
+#### ✂️ KISS — Keep It Simple, Stupid
+
+Mantén las soluciones lo más simples posible. La complejidad innecesaria genera errores y código difícil de mantener.
+
+> 💡 **Ejemplo:** si para leer una fecha basta `fecha.split("-")`, una expresión regular de tres líneas es complejidad injustificada.
+
+#### 🎯 YAGNI — You Aren't Gonna Need It
+
+No construyas funcionalidades "por si acaso". Implementa solo lo que necesitas hoy; adelantarse a necesidades hipotéticas suele ser desperdicio.
+
+> 💡 **Ejemplo:** no añadas un sistema de login "por si algún día el proyecto lo requiere"; cuando lo necesites, lo implementarás con más contexto.
+
+#### 🔁 DRY — Don't Repeat Yourself
+
+No dupliques lógica. Cada conocimiento debe tener una única representación en el código; así, un cambio se hace en un solo lugar.
+
+> 💡 **Ejemplo:** si dos clases calculan el IVA por separado, tarde o temprano actualizarás una y olvidarás la otra. Extrae una función `calcular_iva(precio)` y úsala en ambas.
+
+### 📐 Principios
+
+Son guías más concretas para estructurar el código. El acrónimo **SOLID** resume cinco de los más importantes:
+
+#### 1️⃣ S — Single Responsibility Principle
+
+Cada clase, módulo o función debe tener una única responsabilidad y un único motivo para cambiar.
+
+> 💡 **Ejemplo:** una clase `Usuario` no debería encargarse a la vez de validar sus datos y de enviar correos.
+
+#### 2️⃣ O — Open/Closed Principle
+
+Las entidades de software deben estar abiertas para ser extendidas, pero cerradas para ser modificadas.
+
+> 💡 **Ejemplo:** añade formatos de exportación nuevos con clases que implementen una interfaz `Exportador`, sin tocar el código del exportador que ya funciona.
+
+#### 3️⃣ L — Liskov Substitution Principle
+
+Los subtipos deben poder sustituir a sus tipos base sin alterar el comportamiento correcto del programa.
+
+> 💡 **Ejemplo:** si sustituir una clase `Rectángulo` por su subclase `Cuadrado` rompe el programa, la herencia está mal planteada.
+
+#### 4️⃣ I — Interface Segregation Principle
+
+Mejor interfaces pequeñas y específicas que interfaces grandes y genéricas: los consumidores no deben depender de lo que no usan.
+
+> 💡 **Ejemplo:** mejor dos interfaces `Imprimible` y `Escaneable` que una sola que fuerce a implementar métodos que no se usan.
+
+#### 5️⃣ D — Dependency Inversion Principle
+
+Depende de abstracciones, no de implementaciones concretas, para hacer el código más flexible y testeable.
+
+> 💡 **Ejemplo:** que tu código hable con una abstracción `BaseDeDatos` y no directamente con una clase `MySQL`, así podrás cambiarla sin tocar el resto.
+
+### 🌍 Open Source
+
+Es el software cuyo código fuente es público y se distribuye bajo licencias que permiten usarlo, estudiarlo, modificarlo y compartirlo. Ejemplos: Linux, Python, Git. Conocer el ecosistema *open source* es clave, porque la mayor parte de las herramientas del curso lo son.
+
+### 🔒 Private Software
+
+Es el software cuyo código fuente es cerrado y su uso está restringido por la licencia del propietario. El usuario solo recibe el programa ejecutable y no puede modificarlo ni distribuirlo libremente. Ejemplos: la mayoría del software comercial.
+
+### 📜 Licencias
+
+Toda obra tiene autor y la licencia define qué puede hacer cada uno con ella: usar, copiar, modificar, distribuir, con o sin condiciones.
+
+- ✅ **Permisivas (MIT, Apache, BSD):** muy permisivas; permiten casi todo con apenas condiciones.
+- 🔄 **Copyleft (GPL):** permiten usar y modificar, pero las obras derivadas deben distribuirse bajo la misma licencia.
+- 🚫 **Propias o cerradas:** restringen el uso, copia y modificación del software.
+
+> [!WARNING]
+> Usar software sin respetar su licencia puede acarrear problemas legales. Antes de reutilizar código o herramientas, revisa siempre su licencia.
 
