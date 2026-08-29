@@ -30,6 +30,11 @@ A personas que empiezan en el mundo del desarrollo de software y quieren entende
   - [Open Source](#open-source)
   - [Private Software](#private-software)
   - [Licencias](#licencias)
+- [Temario 1 — Herramientas de Software](#temario-1-herramientas-de-software)
+  - [Linux y WSL](#linux-y-wsl)
+  - [IDEs y editores de código](#ides-y-editores-de-código)
+  - [Repositorios](#repositorios)
+  - [GIT](#git)
 
 ## 🗣️ Lenguajes de programación
 
@@ -297,3 +302,178 @@ Toda obra tiene autor y la licencia define qué puede hacer cada uno con ella: u
 > [!WARNING]
 > Usar software sin respetar su licencia puede acarrear problemas legales. Antes de reutilizar código o herramientas, revisa siempre su licencia.
 
+## 🛠️ Temario 1 — Herramientas de Software
+
+Antes de programar conviene dominar el entorno de trabajo: el sistema operativo, el editor y el control de versiones. Este temario sienta esas bases prácticas.
+
+### 🐧 Linux y WSL
+
+La mayoría del software profesional (servidores, herramientas de desarrollo) está pensado para Linux. Por eso se empieza por el sistema operativo:
+
+- **🐧 Linux:** sistema operativo libre y base de la mayoría de infraestructuras.
+- **🪟 WSL (Windows Subsystem for Linux):** permite ejecutar un Linux real desde Windows sin máquinas virtuales, ideal para aprender sin cambiar de sistema.
+
+La terminal será tu aliado en todo el curso. Los primeros pasos suelen ser:
+
+```bash
+$ pwd                    # ¿dónde estoy?
+$ ls                     # ¿qué hay aquí?
+$ mkdir primeros-apuntes # crear una carpeta nueva
+$ cd primeros-apuntes    # entrar en ella
+```
+
+> [!TIP]
+> Para instalarlo en Windows: `wsl --install` desde PowerShell como administrador y reiniciar.
+
+### ✍️ IDEs y editores de código
+
+Son las herramientas donde se escribe el código. Se diferencian en su peso y sus funciones:
+
+- **📝 Editores:** ligeros y personalizables, con resaltado de sintaxis y extensiones (VS Code, Vim, Neovim).
+- **🛠️ IDEs:** entornos completos que integran editor, depurador, autocompletado avanzado y más (IntelliJ IDEA, PyCharm, Visual Studio).
+
+La recomendación es empezar con un editor moderno (VS Code o Neovim) e integrarse poco a poco con la terminal.
+
+Desde terminal se abren igual de rápido:
+
+```bash
+$ code .   # abre el proyecto actual en VS Code
+$ nvim     # abre Neovim
+```
+
+### 📦 Repositorios
+
+Un repositorio es el lugar donde se guarda el historial de un proyecto y todos sus archivos, gestionado por un sistema de control de versiones (Git).
+
+#### 🏠 Repositorio Local
+
+Es el que vive en tu propia máquina. Contiene todo el historial de cambios y puedes trabajar sin conexión.
+
+#### ☁️ Repositorio Remoto
+
+Es una copia del repositorio alojada en un servidor (GitHub, GitLab, Bitbucket). Sirve para respaldar el trabajo, colaborar con otras personas y desplegar proyectos.
+
+```bash
+$ git remote add origin https://github.com/usuario/mi-proyecto.git
+```
+
+### 🌿 GIT
+
+Git es el sistema de control de versiones *de facto*: permite llevar el historial completo de un proyecto, trabajar en ramas y colaborar sin pisarse el trabajo. A lo largo del temario se practican los comandos principales:
+
+#### 🆕 Git init
+
+Crea un repositorio de Git nuevo en el directorio actual. Es el punto de partida de cualquier proyecto.
+
+```bash
+$ git init
+Initialized empty Git repository in /ruta/al/proyecto/.git/
+```
+
+#### 🌿 Git branch
+
+Lista, crea o elimina ramas. Las ramas permiten trabajar en paralelo sin afectar a la línea principal del proyecto.
+
+```bash
+$ git branch               # lista las ramas (* marca la actual)
+* main
+$ git branch nueva-funcion # crea una rama nueva
+```
+
+#### 🔀 Git checkout
+
+Cambia de rama o restaura archivos a un estado anterior.
+
+```bash
+$ git checkout nueva-funcion
+$ git checkout -b otra-rama   # crear y cambiar de rama en un solo paso
+```
+
+#### 📊 Git status
+
+Muestra el estado actual del árbol de trabajo: qué archivos han cambiado y cuáles están preparados para su confirmación.
+
+```bash
+$ git status
+On branch main
+        apuntes.txt   # archivo nuevo, aún sin seguimiento
+```
+
+#### ✅ Git commit
+
+Registra los cambios preparados en el historial, con un mensaje que describe qué se hizo y por qué.
+
+```bash
+$ git add apuntes.txt
+$ git commit -m "feat: añadir apuntes del temario 1"
+```
+
+#### ⚙️ Git config
+
+Gestiona la configuración de Git: nombre de usuario, correo electrónico, editor, etc. Hay que configurarlo antes del primer commit.
+
+```bash
+$ git config --global user.name  "Tu Nombre"
+$ git config --global user.email "tu@email.com"
+```
+
+#### 📜 Git log
+
+Muestra el historial de confirmaciones, con su autor, fecha y mensaje.
+
+```bash
+$ git log --oneline
+a1b2c3d feat: añadir apuntes del temario 1
+9f8e7d6 docs: corregir enlaces del índice
+```
+
+#### 🔍 Git diff
+
+Compara diferencias entre versiones, ramas o el estado actual sin confirmar. Es la mejor herramienta para revisar los propios cambios.
+
+```bash
+$ git diff            # cambios aún no confirmados
+$ git diff --staged   # cambios que ya han sido preparados (staged)
+```
+
+#### 🧬 Git merge
+
+Integra los cambios de una rama en otra. Permite incorporar el trabajo de una rama a la línea principal.
+
+```bash
+# estando en la rama principal (main)
+$ git merge nueva-funcion
+```
+
+#### ⏪ Git reset
+
+Deshace confirmaciones o mueve el puntero de la rama a un estado anterior. Hay que usarlo con cuidado para no perder trabajo.
+
+```bash
+$ git reset --soft HEAD~1  # deshace el último commit y conserva los cambios
+$ git reset --hard HEAD~2  # ⚠️ regresa dos commits y descarta los cambios intermedios
+```
+
+#### 📤 Git push
+
+Sube las confirmaciones locales al repositorio remoto.
+
+```bash
+$ git push origin main
+```
+
+#### 📥 Git fetch
+
+Descarga los cambios existentes en el repositorio remoto sin aplicarlos todavía en la rama de trabajo.
+
+```bash
+$ git fetch origin   # descarga los cambios remotos sin mezclarlos
+```
+
+#### 📋 Git clone
+
+Copia un repositorio remoto completo a la máquina local, con todo su historial, lista para trabajar.
+
+```bash
+$ git clone https://github.com/usuario/mi-proyecto.git
+```
