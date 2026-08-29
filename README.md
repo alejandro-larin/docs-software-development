@@ -18,5 +18,197 @@ A personas que empiezan en el mundo del desarrollo de software y quieren entende
 ## Índice
 
 - [Lenguajes de programación](#lenguajes-de-programación)
-- [Principios y Filosofías del Arte de Desarrollar Software](#principios-y-filosofías-del-arte-de-desarrollar-software)
-- [Temario 1 — Herramientas de Software](#temario-1-herramientas-de-software)
+  - [¿Qué es más importante: el Software o el Hardware?](#qué-es-más-importante-el-software-o-el-hardware)
+  - [Lenguajes de Bajo Nivel](#lenguajes-de-bajo-nivel)
+  - [Lenguajes de Nivel Intermedio](#lenguajes-de-nivel-intermedio)
+  - [Lenguajes de Alto Nivel](#lenguajes-de-alto-nivel)
+  - [Compiladores e intérpretes](#compiladores-e-intérpretes)
+  - [Paradigmas de los lenguajes](#paradigmas-de-los-lenguajes)
+
+## 🗣️ Lenguajes de programación
+
+Un lenguaje de programación es el medio con el que le damos instrucciones a la computadora. Este bloque estudia qué son, su proximidad al hardware, sus puntos fuertes y débiles, y las distintas formas de pensar la programación (paradigmas).
+
+### 🖥️ ¿Qué es más importante: el Software o el Hardware?
+
+El hardware es la parte física (procesador, memoria, discos) y el software es la parte lógica (programas, sistemas operativos, aplicaciones). Se necesitan mutuamente: sin hardware el software no existe y sin software el hardware es solo una máquina inerte.
+
+> [!NOTE]
+> Una analogía clásica: el hardware es el cuerpo y el software es la mente. Todo el funcionamiento 'inteligente' de una computadora proviene de su software.
+
+En este curso nos centramos en el software: es la parte que podemos crear, modificar y mejorar con conocimiento, y la que convierte una máquina genérica en una herramienta útil.
+
+### 🏗️ Lenguajes de Bajo Nivel
+
+Son los más cercanos a la máquina: cada instrucción se corresponde de forma casi directa con las instrucciones del procesador. Ejemplos: el ensamblador y prácticamente el C.
+
+Un simple *"Hola, mundo!"* demuestra la diferencia de legibilidad:
+
+```asm
+; Ensamblador (x86-64, Linux): apenas se acerca al lenguaje humano
+section .data
+    msg db "Hola, mundo!", 10
+
+section .text
+    global _start
+_start:
+    mov rax, 1          ; syscall de escritura
+    mov rdi, 1          ; salida estándar
+    mov rsi, msg        ; dirección del mensaje
+    mov rdx, 13         ; longitud del mensaje
+    syscall
+```
+
+```c
+// El mismo programa en C, ya más expresivo
+#include <stdio.h>
+
+int main(void) {
+    printf("Hola, mundo!\n");
+    return 0;
+}
+```
+
+#### Ventajas
+
+- ✅ Control total sobre el hardware (memoria, registros, direcciones).
+- ✅ Rendimiento máximo y mínimo consumo de recursos.
+- ✅ Permiten entender cómo funciona realmente una computadora.
+
+#### Desventajas
+
+- ❌ Curva de aprendizaje alta y código poco legible.
+- ❌ Muy propensos a errores difíciles de detectar (punteros, gestión de memoria).
+- ❌ Difíciles de portar entre arquitecturas distintas.
+
+### ⚖️ Lenguajes de Nivel Intermedio
+
+Buscan un equilibrio entre el control del bajo nivel y la comodidad del alto nivel. Ejemplos: C++ y Rust.
+
+```cpp
+// C++ mantiene el control fino de la memoria con sintaxis de alto nivel
+#include <iostream>
+
+int main() {
+    std::cout << "Hola, mundo!\n";
+    return 0;
+}
+```
+
+#### Ventajas
+
+- ✅ Buen equilibrio entre rendimiento y abstracción.
+- ✅ Adecuados para sistemas, videojuegos y software de alto rendimiento.
+- ✅ Siguen dando acceso al hardware cuando se necesita.
+
+#### Desventajas
+
+- ❌ Gestión de memoria mayoritariamente manual.
+- ❌ Mayor complejidad y superficies de error más grandes que los lenguajes de alto nivel.
+
+### 🚀 Lenguajes de Alto Nivel
+
+Se acercan al lenguaje humano: abstraen la complejidad de la máquina. Ejemplos: Python, JavaScript, Java, Kotlin.
+
+```python
+# Python: el mismo "Hola, mundo!" en una sola línea legible
+print("Hola, mundo!")
+```
+
+```javascript
+// JavaScript: se ejecuta en cualquier navegador
+console.log("Hola, mundo!");
+```
+
+#### Ventajas
+
+- ✅ Código legible y fácil de aprender y mantener.
+- ✅ Alta productividad y gran ecosistema de librerías.
+- ✅ Menos errores típicos de bajo nivel (la gestión de memoria suele ser automática).
+
+#### Desventajas
+
+- ❌ Menor rendimiento y mayor consumo de recursos que los lenguajes de bajo nivel.
+- ❌ Menos control directo sobre el hardware.
+
+### 🔄 Compiladores e intérpretes
+
+El código fuente escrito por el programador debe traducirse a código máquina. Esta traducción se hace de tres formas:
+
+- **⚙️ Compiladores:** traducen todo el programa a un ejecutable antes de ejecutarlo (p. ej., C o C++). El resultado tiende a ser más rápido.
+
+  ```c
+  // Compilar y ejecutar: gcc hola.c -o hola && ./hola
+  #include <stdio.h>
+
+  int main(void) {
+      printf("Hola, mundo!\n");
+      return 0;
+  }
+  ```
+
+- **🏃 Intérpretes:** analizan y ejecutan el código línea a línea en el momento (p. ej., Python o JavaScript). Son más flexibles para probar, aunque algo más lentos.
+
+  ```python
+  # Ejecutar directamente: python3 hola.py
+  print("Hola, mundo!")
+  ```
+
+- **🧪 Híbridos:** algunos lenguajes compilan a un bytecode intermedio que luego ejecuta una máquina virtual (p. ej., Java).
+
+  ```java
+  // Compilar a bytecode y ejecutar: javac Hola.java && java Hola
+  public class Hola {
+      public static void main(String[] args) {
+          System.out.println("Hola, mundo!");
+      }
+  }
+  ```
+
+### 🧩 Paradigmas de los lenguajes
+
+Un paradigma es una forma de pensar y estructurar el código. Los principales:
+
+- **📋 Imperativo:** se describe paso a paso qué debe hacer el programa.
+
+  ```python
+  # Imperativo: le decimos CÓMO hacerlo, paso a paso
+  suma = 0
+  for numero in range(1, 6):
+      suma += numero
+  print(suma)  # 15
+  ```
+
+- **🏛️ Orientado a objetos:** se organiza el código en clases y objetos que agrupan datos y comportamiento.
+
+  ```python
+  # Orientado a objetos: datos y comportamiento juntos en un molde
+  class Perro:
+      def __init__(self, nombre):
+          self.nombre = nombre
+
+      def ladrar(self):
+          print(f"{self.nombre} dice: ¡Guau!")
+
+  firulais = Perro("Firulais")
+  firulais.ladrar()
+  ```
+
+- **🧮 Funcional:** se basa en funciones puras y en evitar efectos secundarios.
+
+  ```python
+  # Funcional: transformamos datos sin efectos secundarios
+  numeros = [1, 2, 3, 4, 5]
+  cuadrados = list(map(lambda x: x * x, numeros))
+  print(cuadrados)  # [1, 4, 9, 16, 25]
+  ```
+
+- **🗄️ Declarativo:** se describe qué queremos obtener, no cómo.
+
+  ```sql
+  -- Declarativo: decimos QUÉ queremos, la base de datos decide CÓMO
+  SELECT nombre, edad FROM usuarios WHERE edad >= 18;
+  ```
+
+Saber identificar y combinar paradigmas ayuda a escribir código más claro y mantenible, ya que cada uno resuelve mejor determinados problemas.
+
