@@ -507,3 +507,73 @@ $ git clone https://github.com/usuario/mi-proyecto.git
 ---
 
 # 🚀 Git
+
+## Configuración de Git
+
+> [!NOTE]
+> Esta sección es un **how-to**: configura Git una vez y olvídate. Se hace antes de crear tu primer repositorio.
+
+### Qué es
+
+Git necesita saber **quién eres** para que cada commit quede firmado con tu nombre y tu correo. Además, puedes personalizar el editor, los colores y los aliases que se aplicarán a todos tus proyectos.
+
+Toda esa información se guarda en un fichero de configuración. Existen tres niveles:
+
+| Nivel      | Alcance                    | Dónde se guarda                     |
+| ---------- | -------------------------- | ----------------------------------- |
+| `--system` | Todo el ordenador          | Fichero de sistema                  |
+| `--global` | Tu usuario (todos los repos) | `~/.gitconfig` (Linux/macOS) o `%USERPROFILE%\.gitconfig` (Windows) |
+| (local)    | Solo el repositorio actual | `.git/config` de ese proyecto       |
+
+### Cuándo configurarlo
+
+- **Una vez al instalar Git**: define tu nombre y tu correo globales.
+- **Por proyecto**: cuando un proyecto concreto deba usar otro nombre/correo.
+
+### Configuración básica
+
+Define tu identidad (indispensable para poder hacer commits):
+
+```bash
+git config --global user.name "Tu Nombre"
+git config --global user.email "tucorreo@example.com"
+```
+
+Comprueba la configuración actual:
+
+```bash
+git config --list
+git config user.name
+git config user.email
+```
+
+### Personalizar el editor
+
+```bash
+git config --global core.editor "code --wait"   # VS Code
+git config --global core.editor "nano"          # Nano
+git config --global core.editor "vim"           # Vim
+```
+
+### Color y presentación
+
+```bash
+git config --global color.ui auto
+```
+
+### Consejos
+
+> [!WARNING]
+> Usa el correo que quieras que aparezca **públicamente** en tus commits. Si usas GitHub, considera el correo de privacidad que ofrece la plataforma, sobre todo en proyectos públicos.
+
+> [!TIP]
+> Para configurar un nombre/correo distintos **solo en un proyecto**, entra en su carpeta y ejecuta los mismos comandos pero **sin** `--global`.
+
+> [!TIP]
+> Revisa toda tu configuración con `git config --list` y, si necesitas eliminar una clave, usa `git config --global --unset <clave>`.
+
+### Ejercicio
+
+1. Ejecuta `git config --global user.name "Tu Nombre"` y `git config --global user.email "tu@correo.com"`.
+2. Comprueba con `git config --list` que quedan guardados.
+3. Decídete por un editor y configúralo con `core.editor`.
