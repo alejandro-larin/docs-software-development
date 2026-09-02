@@ -1595,3 +1595,63 @@ git branch --no-merged
 
 > [!WARNING]
 > Borrar una rama elimina sus commits si no han sido fusionados en ninguna otra rama. Si una rama ya está en el repositorio remoto, su eliminación local no la quita de allí; deberás además gestionarla en el remoto.
+
+---
+
+## Test de conocimientos: Git (parte 2)
+
+> [!NOTE]
+> Esta sección es una **evaluación**: repasa el temario de ramas, merges y recuperación. Intenta responder sin consultar.
+
+### Pregunta 1
+
+¿Qué comando crea una rama nueva y te sitúa en ella?
+
+**a)** `git branch feature`
+**b)** `git switch -c feature`
+**c)** `git add feature`
+**d)** `git merge feature`
+
+### Pregunta 2
+
+¿Qué hace `git merge feature-login` cuando estás situado en `main`?
+
+**a)** Borra la rama `feature-login`.
+**b)** Une los cambios de `feature-login` en `main`.
+**c)** Crea una rama `feature-login` desde `main`.
+**d)** Cambia a la rama `feature-login`.
+
+### Pregunta 3
+
+Aparece un conflicto en un merge. ¿Cuál es el primer paso para resolverlo?
+
+**a)** Ejecutar `git merge --abort`.
+**b)** Abrir el fichero y editar las partes conflictivas.
+**c)** Borrar el repositorio.
+**d)** Hacer `git pull`.
+
+### Pregunta 4
+
+¿Qué comando guarda temporalmente cambios sin hacer commit?
+
+**a)** `git stash`
+**b)** `git reset`
+**c)** `git tag`
+**d)** `git diff`
+
+### Pregunta 5
+
+Tras un `git reset --hard` accidental, ¿dónde puedes encontrar el commit que creías perdido?
+
+**a)** En `git log`.
+**b)** En `git reflog`.
+**c)** En `git status`.
+**d)** No se puede recuperar nunca.
+
+### Soluciones
+
+1. **b)** `git switch -c feature` — crea la rama y cambia a ella; la `-c` es de *create*.
+2. **b)** Une los cambios de `feature-login` en la rama actual, `main`.
+3. **b)** Abrir el fichero y editar las partes conflictivas (luego `git add` y `git commit`).
+4. **a)** `git stash` — guarda temporalmente los cambios.
+5. **b)** En `git reflog` — registra todos los movimientos de `HEAD`.
