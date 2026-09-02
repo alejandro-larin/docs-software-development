@@ -723,3 +723,71 @@ git log --oneline
 
 > [!TIP]
 > Haz un commit tras cada cambio pequeño. Es más fácil volver atrás cuando la historia está bien troceada.
+
+---
+
+## `git add` y `git commit`
+
+> [!NOTE]
+> Esta sección es un **tutorial**: lee y ejecuta a la vez.
+
+### Qué es
+
+Git separa el trabajo en tres zonas:
+
+```text
+Working directory  →  Staging area  →  Repositorio
+(tus ficheros)       (preparación)     (historia)
+```
+
+- **`git add`**: mueve los cambios desde tu carpeta de trabajo al **área de preparación** (staging). Le dices a Git "estos ficheros quiero incluirlos".
+- **`git commit`**: guarda de forma permanente, en el historial, todo lo que está preparado. Crea una **instantánea** (un commit) con un mensaje descriptivo.
+
+### Cuándo usarlo
+
+- `git add` cada vez que **modifiques o crees** un fichero y quieras incluirlo en el próximo commit.
+- `git commit` cuando tengas un **cambio completo y coherente** que quieras guardar.
+
+### Sintaxis y ejemplos
+
+Añadir un fichero concreto:
+
+```bash
+git add index.html
+```
+
+Añadir varios:
+
+```bash
+git add index.html estilos.css
+```
+
+Añadir todo lo que haya cambiado:
+
+```bash
+git add .
+```
+
+Hacer el commit:
+
+```bash
+git commit -m "feat: añadir página de inicio"
+```
+
+> [!TIP]
+> Usa el formato de **conventional commits**: `tipo: descripción`. Los tipos más comunes son `feat` (nueva funcionalidad), `fix` (corrección), `docs` (documentación) y `refactor` (reestructurar código sin cambiar su comportamiento).
+
+### Consejos
+
+> [!WARNING]
+> `git add .` lo añade **todo**, incluso ficheros que no querías. Usa `git status` antes para revisar qué hay pendiente.
+
+> [!TIP]
+> El mensaje de commit debe explicar **qué** has hecho y **por qué**. Evita mensajes como "cambios" o "commit".
+
+### Ejercicio
+
+1. Crea un fichero nuevo.
+2. Añádelo con `git add`.
+3. Comprueba con `git status` que aparece en el área de preparación.
+4. Haz un commit con un mensaje descriptivo.
