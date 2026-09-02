@@ -36,6 +36,32 @@ A personas que empiezan en el mundo del desarrollo de software y quieren entende
   - [Repositorios](#repositorios)
   - [GIT](#git)
 
+### 🔧 Git
+
+- [Configuración de Git](#-configuración-de-git)
+- [`git init`](#-git-init)
+- [Ramas en Git](#-ramas-en-git)
+- [Ejercicios prácticos](#-ejercicios-prácticos)
+- [`git add` y `git commit`](#-git-add-y-git-commit)
+- [`git log` y `git status`](#-git-log-y-git-status)
+- [`git checkout` y `git reset`](#-git-checkout-y-git-reset)
+- [`git alias`](#-git-alias)
+- [Test de conocimientos: Git (parte 1)](#-test-de-conocimientos-git-parte-1)
+- [Fichero `.gitignore`](#-fichero-gitignore)
+- [`git diff`](#-git-diff)
+- [Desplazamiento en una rama](#-desplazamiento-en-una-rama)
+- [`git reset --hard` y `git reflog`](#-git-reset---hard-y-git-reflog)
+- [`git tag`](#-git-tag)
+- [`git branch` y `git switch`](#-git-branch-y-git-switch)
+- [`git merge`](#-git-merge)
+- [Resolución de conflictos en Git](#-resolución-de-conflictos-en-git)
+- [`git stash`](#-git-stash)
+- [Reintegración de ramas en Git](#-reintegración-de-ramas-en-git)
+- [Eliminación de ramas en Git](#-eliminación-de-ramas-en-git)
+- [Test de conocimientos: Git (parte 2)](#-test-de-conocimientos-git-parte-2)
+
+---
+
 ## 🗣️ Lenguajes de programación
 
 Un lenguaje de programación es el medio con el que le damos instrucciones a la computadora. Este bloque estudia qué son, su proximidad al hardware, sus puntos fuertes y débiles, y las distintas formas de pensar la programación (paradigmas).
@@ -477,3 +503,7 @@ Copia un repositorio remoto completo a la máquina local, con todo su historial,
 ```bash
 $ git clone https://github.com/usuario/mi-proyecto.git
 ```
+
+---
+
+# 🚀 Git
