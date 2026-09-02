@@ -1328,3 +1328,48 @@ git switch main          # volver a main
 2. Ejecuta `git branch` y observa el asterisco.
 3. Haz un commit en esa rama.
 4. Vuelve a `main` y comprueba que el commit no está allí.
+
+---
+
+## `git merge`
+
+> [!NOTE]
+> Esta sección es una **referencia**: integra una rama en otra.
+
+### Qué es
+
+**`git merge`** une el historial de una rama con otra. Toma los cambios de la rama indicada y los incorpora a la rama actual donde te encuentras.
+
+### Cuándo usarlo
+
+- Cuando has **terminado una funcionalidad** en una rama aparte y quieres integrarla en `main`.
+- Cuando quieres **traer** a tu rama los últimos cambios de `main`.
+
+### Cómo funciona
+
+El merge se ejecuta **estando situado en la rama receptora**:
+
+```bash
+git switch main
+git merge feature-login
+```
+
+Git busca el punto en común (el "ancestro común") entre ambas ramas y une los cambios.
+
+### Tipos de merge
+
+- **Fast-forward**: si `main` no ha avanzado desde que salió la rama, Git solo mueve el puntero hacia delante. No se crea commit adicional.
+- **Merge de tres vías**: si ambas ramas han avanzado, Git crea un **commit de fusión** que une ambos historiales.
+
+### Comprobar qué ramas has fusionado ya
+
+```bash
+git branch --merged
+git branch --no-merged
+```
+
+> [!WARNING]
+> Si ambas ramas han modificado **las mismas líneas** de un fichero, Git no puede unirlas solo y aparecerá un **conflicto**. Lo resolverás en la siguiente sección.
+
+> [!TIP]
+> Usa `git merge --no-ff` si quieres forzar siempre un commit de fusión, útil para dejar claro en el historial que había una rama.
