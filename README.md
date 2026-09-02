@@ -1220,3 +1220,51 @@ git reset --hard <hash>
 
 > [!TIP]
 > El `reflog` solo existe de forma local. Si borraste algo **que ya estaba en el repositorio remoto**, deberás recuperarlo desde allí, no desde el `reflog`.
+
+---
+
+## `git tag`
+
+> [!NOTE]
+> Esta sección es una **referencia**: crea marcas permanentes en la historia.
+
+### Qué es
+
+Una **etiqueta** (tag) es un **marcador con nombre** que apunta a un commit concreto. Es como poner una chincheta en un punto del historial. Se usa normalmente para señalar **versiones publicadas** del proyecto (v1.0, v2.3, etc.).
+
+### Cuándo usarlo
+
+- Para marcar **versiones released/lanzamientos**.
+- Para señalar **hitos importantes** del proyecto.
+
+### Sintaxis y ejemplos
+
+Crear una etiqueta ligera (solo un puntero):
+
+```bash
+git tag v1.0.0
+```
+
+Crear una etiqueta anotada (con mensaje, autor y fecha):
+
+```bash
+git tag -a v1.0.0 -m "Primera versión estable"
+```
+
+Ver las etiquetas existentes:
+
+```bash
+git tag
+```
+
+Viajar a una etiqueta:
+
+```bash
+git checkout v1.0.0
+```
+
+> [!TIP]
+> Una etiqueta anotada (`-a`) guarda metadatos y se recomienda para versiones. Las etiquetas ligeras sirven como simples marcadores rápidos.
+
+> [!NOTE]
+> A diferencia de las ramas, los tags **no avanzan** con nuevos commits: quedan fijos apuntando al commit que marcaron.
