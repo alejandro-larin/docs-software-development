@@ -855,3 +855,56 @@ Opciones más usadas:
 
 > [!TIP]
 > `git log --oneline --graph` es una vista rápida y visual del historial, ideal para entender las ramas.
+
+---
+
+## `git checkout` y `git reset`
+
+> [!NOTE]
+> Esta sección es un **how-to**: pasos para resolver tareas concretas.
+> Cuidado: hoy en día `git switch` y `git restore` son los comandos recomendados para muchos de estos casos, pero `git checkout` y `git reset` siguen siendo totalmente válidos y muy habituales.
+
+### Qué es
+
+- **`git checkout`**: sirve para **cambiar de rama** o para **restaurar un fichero** a un estado anterior.
+- **`git reset`**: sirve para **mover** el puntero de la rama actual a un commit anterior, "deshaciendo" commits o preparaciones.
+
+### Cambiar de rama
+
+```bash
+git checkout main
+git checkout feature
+```
+
+> [!TIP]
+> Para cambiar de rama se recomienda ahora `git switch`. Lo verás en detalle en la sección [`git branch` y `git switch`](#-git-branch-y-git-switch).
+
+### Deshacer la preparación de un fichero
+
+Si has hecho `git add` y quieres sacar un fichero del área de preparación pero conservar los cambios:
+
+```bash
+git reset HEAD index.html
+```
+
+> [!TIP]
+> Para esto también puedes usar `git restore --staged index.html`.
+
+### Deshacer un commit (blando, conservando cambios)
+
+```bash
+git reset --soft HEAD~1
+```
+
+`--soft` deshace el último commit pero deja los cambios en el área de preparación.
+
+### Deshacer un commit (mixto, conservando cambios)
+
+```bash
+git reset HEAD~1
+```
+
+El modo por defecto (mixto) deshace el commit y deja los cambios en la carpeta de trabajo, sin preparar.
+
+> [!WARNING]
+> Nada de esto debe usarse para deshacer commits **que ya hayas compartido** en un repositorio remoto. Si la historia ya está publicada, usa `git revert` en su lugar.
