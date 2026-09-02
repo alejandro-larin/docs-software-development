@@ -1018,3 +1018,58 @@ git lg
 3. **c)** `feat: añadir login` — sigue el formato `tipo: descripción`.
 4. **c)** `git log` — muestra el historial de commits.
 5. **b)** Que Git aún no lo sigue y no registrará sus cambios hasta que lo añadas con `git add`.
+
+---
+
+## Fichero `.gitignore`
+
+> [!NOTE]
+> Esta sección es un **tutorial**: crea tu propio fichero `.gitignore`.
+
+### Qué es
+
+El fichero **`.gitignore`** le dice a Git qué ficheros o carpetas **debe ignorar**, es decir, no seguir y no registrar en la historia. Se coloca en la raíz del proyecto.
+
+### Cuándo usarlo
+
+- Para **ficheros temporales** o de caché (`*.tmp`, `.DS_Store`).
+- Para **dependencias** que se regeneran (`node_modules/`, `vendor/`).
+- Para **credenciales y configuraciones locales** (`.env`, claves).
+- Para **carpetas de compilación** (`dist/`, `build/`).
+
+### Sintaxis y ejemplos
+
+```gitignore
+# Comentario
+node_modules/
+build/
+dist/
+
+# Cualquier fichero con esta extensión
+*.log
+*.tmp
+
+# Un fichero concreto
+.env
+config.local.js
+
+# Todo dentro de una carpeta, conservando la carpeta
+carpeta/*
+
+# Negación (no ignorar esto aunque cumpla el patrón de arriba)
+!important.log
+```
+
+### Consejos
+
+> [!WARNING]
+> Una vez que un fichero ya está siendo seguido por Git, añadirlo a `.gitignore` **no** lo dejará de seguir. Debes quitarlo del seguimiento con `git rm --cached <fichero>`.
+
+> [!TIP]
+> Hay plantillas de `.gitignore` por lenguaje (Python, Node, etc.) en la web de GitHub. Puedes usarlas como punto de partida.
+
+### Ejercicio
+
+1. Crea un fichero `secreto.env` con un contenido cualquiera.
+2. Crea un `.gitignore` que ignore `*.env`.
+3. Ejecuta `git status` y confirma que `secreto.env` ya no aparece como *untracked*.
