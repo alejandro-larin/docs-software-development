@@ -1547,3 +1547,51 @@ git merge feature-login
 
 > [!TIP]
 > Antes de reintegrar, verifica que los tests pasan y que tu rama está al día con `main` para reducir conflictos.
+
+---
+
+## Eliminación de ramas en Git
+
+> [!NOTE]
+> Esta sección es un **how-to**: limpia ramas que ya no necesitas.
+
+### Qué es
+
+Cuando una rama ya se ha **reintegrado** (fusionado) en `main`, deja de aportar valor. Puedes eliminarla para mantener el repositorio limpio y ordenado.
+
+### Cuándo usarlo
+
+- Después de **fusionar** una funcionalidad, para no acumular ramas muertas.
+- Cuando una rama quedó **abandonada** y no se va a retomar.
+
+### Sintaxis y ejemplos
+
+Eliminar una rama **ya fusionada**:
+
+```bash
+git branch -d feature-login
+```
+
+Si Git se queja porque la rama **no está fusionada** y aun así quieres borrarla (perderás sus commits):
+
+```bash
+git branch -D feature-login
+```
+
+### Ver qué ramas puedes borrar
+
+```bash
+# Ramas ya fusionadas con la actual
+git branch --merged
+
+# Ramas no fusionadas
+git branch --no-merged
+```
+
+### Consejos
+
+> [!TIP]
+> Usa `-d` (minúscula) siempre que puedas: Git **protege** y se niega a borrar ramas con trabajo no fusionado. Usa `-D` (mayúscula) solo si estás seguro de que pierdes nada.
+
+> [!WARNING]
+> Borrar una rama elimina sus commits si no han sido fusionados en ninguna otra rama. Si una rama ya está en el repositorio remoto, su eliminación local no la quita de allí; deberás además gestionarla en el remoto.
