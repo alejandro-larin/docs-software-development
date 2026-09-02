@@ -1435,3 +1435,66 @@ Git, el mensaje de commit de fusión vendrá ya preparado.
 
 > [!WARNING]
 > No resuelvas un conflicto eliminando sin más un lado. Lee ambos cambios y entiende cuál es el correcto, o puedes perder código valioso.
+
+---
+
+## `git stash`
+
+> [!NOTE]
+> Esta sección es un **how-to**: guarda temporalmente tu trabajo a medias.
+
+### Qué es
+
+**`git stash`** guarda de forma temporal los cambios que tienes en la carpeta de trabajo (sin hacer commit) y deja el proyecto limpio. Es como meter tu trabajo a medias en un cajón para recuperarlo luego.
+
+### Cuándo usarlo
+
+- Cuando necesitas **cambiar de rama** pero tienes cambios sin terminar.
+- Cuando quieres **ir a correcciones urgentes** sin perder tu trabajo.
+- Cuando quieres **probar algo** con un estado limpio.
+
+### Sintaxis y ejemplos
+
+Guardar los cambios:
+
+```bash
+git stash
+```
+
+Guardar **incluyendo** ficheros sin seguimiento (nuevos):
+
+```bash
+git stash -u
+```
+
+Ver lo guardado:
+
+```bash
+git stash list
+```
+
+Recuperar el último stash (y eliminarlo de la lista):
+
+```bash
+git stash pop
+```
+
+Recuperarlo sin eliminarlo:
+
+```bash
+git stash apply
+```
+
+Eliminar un stash:
+
+```bash
+git stash drop
+```
+
+### Consejos
+
+> [!WARNING]
+> `git stash pop` aplica el stash y lo elimina. Si solo quieres recuperarlo y conservarlo en la lista, usa `git stash apply`.
+
+> [!TIP]
+> Aplica un stash concreto indicando su nombre de la lista: `git stash apply stash@{1}`.
