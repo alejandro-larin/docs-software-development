@@ -791,3 +791,67 @@ git commit -m "feat: añadir página de inicio"
 2. Añádelo con `git add`.
 3. Comprueba con `git status` que aparece en el área de preparación.
 4. Haz un commit con un mensaje descriptivo.
+
+---
+
+## `git log` y `git status`
+
+> [!NOTE]
+> Esta sección es una **referencia**: tabla de opciones para consultar el estado del repositorio.
+
+### Qué es
+
+- **`git log`**: muestra el **historial de commits**, desde el más reciente al más antiguo. Cada commit aparece con su identificador (hash), autor, fecha y mensaje.
+- **`git status`**: muestra el **estado actual** de tu carpeta de trabajo: qué ficheros están sin seguimiento, modificados o preparados para el próximo commit.
+
+Son los dos comandos de "lectura" más usados y tu mejor aliado para orientarte.
+
+### `git status`
+
+```bash
+git status
+```
+
+Respuesta típica:
+
+```text
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+	modified:   hola.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	nuevo.txt
+```
+
+- **Untracked files**: ficheros que Git aún no sigue.
+- **Changes to be committed**: ficheros ya en el área de preparación.
+- **Changes not staged**: ficheros modificados pero sin preparar.
+
+### `git log`
+
+```bash
+git log
+```
+
+```text
+commit a1b2c3d4e5f6...
+Author: Ana <ana@example.com>
+Date:   Tue Sep 1 12:00:00 2026
+
+    docs: añadir hola.txt
+```
+
+Opciones más usadas:
+
+| Comando                | Qué hace                                       |
+| ---------------------- | ---------------------------------------------- |
+| `git log --oneline`    | Cada commit en una línea abreviada             |
+| `git log --stat`       | Ficheros y líneas cambiadas por commit         |
+| `git log -p`           | El detalle completo de cada cambio             |
+| `git log --author="Ana"` | Filtra los commits de un autor               |
+| `git log --graph`      | Dibuja las ramas en forma de grafo             |
+
+> [!TIP]
+> `git log --oneline --graph` es una vista rápida y visual del historial, ideal para entender las ramas.
