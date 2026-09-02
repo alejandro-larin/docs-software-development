@@ -1119,3 +1119,51 @@ index a1b2c3d..e4f5g6h 100644
 
 > [!TIP]
 > Para una comparación visual más amigable prueba `git diff --color` (activado por defecto en la mayoría de terminales) o `git diff --stat`, que resume qué ficheros han cambiado y cuántas líneas.
+
+---
+
+## Desplazamiento en una rama
+
+> [!NOTE]
+> Esta sección es un **how-to**: muévete por la historia de una rama.
+
+### Qué es
+
+El "desplazamiento" consiste en **movernos a lo largo del historial de una rama**, escogiendo en qué punto queremos estar. Como cada commit es una instantánea, podemos viajar a cualquiera de ellos mediante su hash o mediante referencias relativas.
+
+### Cuándo usarlo
+
+- Para **inspeccionar** el estado del proyecto en un momento pasado.
+- Para **comparar** con una versión anterior.
+- Para **recuperar** archivos desde un commit antiguo.
+
+### Referencias relativas
+
+La forma más potente de moverse:
+
+```bash
+git checkout HEAD        # el commit actual
+git checkout HEAD~1      # un commit antes
+git checkout HEAD~2      # dos commits antes
+```
+
+### Viajar a un commit concreto con su hash
+
+```bash
+git log --oneline
+# a1b2c3d (HEAD -> main) último commit
+# 9f8e7d6 ...
+git checkout 9f8e7d6
+```
+
+### Volver al principio de la rama
+
+```bash
+git checkout main
+```
+
+> [!WARNING]
+> Si te desplazas a un commit antiguo y modificas ficheros, Git te avisará de que estás en "estado detached" (HEAD separado). Si haces commits ahí, quedarán colgados y no pertenecerán a ninguna rama.
+
+> [!TIP]
+> Para este desplazamiento también es válido `git switch <commit>` en versiones recientes de Git.
