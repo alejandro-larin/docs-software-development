@@ -577,3 +577,55 @@ git config --global color.ui auto
 1. Ejecuta `git config --global user.name "Tu Nombre"` y `git config --global user.email "tu@correo.com"`.
 2. Comprueba con `git config --list` que quedan guardados.
 3. Decídete por un editor y configúralo con `core.editor`.
+
+---
+
+## `git init`
+
+> [!NOTE]
+> Esta sección es un **tutorial**: escribe los comandos mientras lees para interiorizar el flujo.
+
+### Qué es
+
+`git init` es el comando que **convierte una carpeta normal en un repositorio de Git**. A partir de ese momento, Git empieza a registrar la historia de los cambios de todos los ficheros de ese proyecto.
+
+Al ejecutarlo, Git crea una carpeta oculta llamada `.git` que guarda toda la información interna: versiones, ramas, configuraciones y referencias. Esa carpeta es el "cerebro" del repositorio.
+
+### Cuándo usarlo
+
+- Cuando empiezas **un proyecto nuevo** y quieres controlar sus versiones desde el principio.
+- Cuando quieres **convertir en repositorio** una carpeta que ya tiene ficheros.
+
+> [!WARNING]
+> Solo necesitas ejecutar `git init` **una vez por proyecto**. No lo repitas por cada carpeta, o crearás repositorios anidados por error.
+
+### Sintaxis y ejemplos
+
+```bash
+# Dentro de la carpeta del proyecto
+git init
+```
+
+Git responderá con algo parecido a:
+
+```text
+Initialized empty Git repository in /ruta/al/proyecto/.git/
+```
+
+Puedes comprobar que todo ha funcionado con `git status`:
+
+```bash
+git status
+```
+
+### Consejos
+
+> [!TIP]
+> Si usas una terminal de Git (Git Bash en Windows, terminal en Linux/macOS), escribe `git --version` primero para confirmar que Git está instalado.
+
+### Ejercicio
+
+1. Crea una carpeta llamada `mi-proyecto` y entra en ella.
+2. Ejecuta `git init`.
+3. Ejecuta `git status` y observa el mensaje.
+4. Escribe `ls -a` (Linux/macOS) o `dir /a` (Windows) para ver la carpeta `.git`.
