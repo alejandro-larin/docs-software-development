@@ -1167,3 +1167,56 @@ git checkout main
 
 > [!TIP]
 > Para este desplazamiento también es válido `git switch <commit>` en versiones recientes de Git.
+
+---
+
+## `git reset --hard` y `git reflog`
+
+> [!NOTE]
+> Esta sección es un **how-to**: deshacer cambios por completo y, si te equivocas, recuperarlo todo.
+
+### Qué es
+
+- **`git reset --hard`**: restaura la rama a un commit concreto **eliminando** los cambios de la carpeta de trabajo y del área de preparación. Todo lo que no esté en ese commit se pierde.
+- **`git reflog`**: el "registro de referencias". Git guarda un diario de **todos** los movimientos de `HEAD`, incluso los commits que creías perdidos tras un `reset --hard`.
+
+### Cuándo usarlo
+
+- `git reset --hard` cuando quieras **descartar del todo** cambios no deseados.
+- `git reflog` cuando quieras **recuperar** algo que descartaste por accidente.
+
+### `git reset --hard`
+
+```bash
+# Volver al estado del commit anterior descartando todo
+git reset --hard HEAD~1
+
+# Volver a un commit concreto descartando todo
+git reset --hard <hash>
+```
+
+> [!WARNING]
+> `git reset --hard` **borra de forma irreversible** los cambios de tu carpeta de trabajo. Asegúrate de estar seguro antes de ejecutarlo.
+
+### `git reflog`
+
+```bash
+git reflog
+```
+
+```text
+a1b2c3d (HEAD -> main) HEAD@{0}: commit: docs: añadir nota
+9f8e7d6 HEAD@{1}: reset: moving to HEAD~1
+...
+```
+
+Cada entrada guarda un hash. Si perdiste un commit tras un `reset --hard`, localiza su hash en el `reflog` y recupéralo:
+
+```bash
+git reset --hard <hash>
+```
+
+### Consejos
+
+> [!TIP]
+> El `reflog` solo existe de forma local. Si borraste algo **que ya estaba en el repositorio remoto**, deberás recuperarlo desde allí, no desde el `reflog`.
