@@ -908,3 +908,53 @@ El modo por defecto (mixto) deshace el commit y deja los cambios en la carpeta d
 
 > [!WARNING]
 > Nada de esto debe usarse para deshacer commits **que ya hayas compartido** en un repositorio remoto. Si la historia ya está publicada, usa `git revert` en su lugar.
+
+---
+
+## `git alias`
+
+> [!NOTE]
+> Esta sección es un **how-to**: crea atajos para los comandos que más usas.
+
+### Qué es
+
+Un **alias** es un nombre corto que te inventas para referirte a un comando largo de Git. En lugar de escribir `git status` cada vez, defines el alias `st` y escribes `git st`.
+
+### Cuándo usarlo
+
+- Cuando repites **el mismo comando** una y otra vez.
+- Cuando quieres unificar en uno varios comandos con `!` (ejecutar comandos del shell).
+
+### Sintaxis y ejemplos
+
+Para crear un alias:
+
+```bash
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.lg "log --oneline --graph"
+```
+
+Ahora puedes escribir:
+
+```bash
+git st
+git co
+git br
+git lg
+```
+
+> [!TIP]
+> Muchos alias populares (como `hist`, `unstage`, `last`) ya circulan en internet. Puedes copiarlos, pero entiende qué hacen antes de usarlos.
+
+### Consejos
+
+> [!NOTE]
+> Los alias que defines con `--global` se aplican a **todos** tus repositorios. Los defines sin `--global` dentro de una carpeta de proyecto y solo valen para ese repositorio.
+
+### Ejercicio
+
+1. Define un alias `lg` para `log --oneline --all --graph`.
+2. Crea un commit y ejecuta `git lg`.
+3. Prueba a definir tu propio alias para un comando que uses a menudo.
