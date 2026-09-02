@@ -958,3 +958,63 @@ git lg
 1. Define un alias `lg` para `log --oneline --all --graph`.
 2. Crea un commit y ejecuta `git lg`.
 3. Prueba a definir tu propio alias para un comando que uses a menudo.
+
+---
+
+## Test de conocimientos: Git (parte 1)
+
+> [!NOTE]
+> Esta sección es una **evaluación**: comprueba lo que has aprendido. Intenta responder sin consultar.
+
+### Pregunta 1
+
+¿Qué comando convierte una carpeta normal en un repositorio de Git?
+
+**a)** `git start`
+**b)** `git init`
+**c)** `git new`
+**d)** `git create`
+
+### Pregunta 2
+
+¿Para qué sirve `git add`?
+
+**a)** Para guardar cambios definitivamente.
+**b)** Para mover ficheros al área de preparación.
+**c)** Para borrar ficheros.
+**d)** Para crear un repositorio.
+
+### Pregunta 3
+
+¿Cuál de estos es un formato correcto de commit convencional?
+
+**a)** `commit hola`
+**b)** `git commit hola`
+**c)** `feat: añadir login`
+**d)** `arreglar esto ahora`
+
+### Pregunta 4
+
+¿Qué comando muestra el historial de commits?
+
+**a)** `git status`
+**b)** `git diff`
+**c)** `git log`
+**d)** `git add`
+
+### Pregunta 5
+
+¿Qué significa que un fichero aparezca como *untracked* en `git status`?
+
+**a)** Que Git lo está siguiendo pero no versionado.
+**b)** Que Git aún no lo sigue.
+**c)** Que está borrado.
+**d)** Que contiene un error.
+
+### Soluciones
+
+1. **b)** `git init` — prepara la carpeta para que Git registre su historia.
+2. **b)** Mueve los cambios al área de preparación (staging).
+3. **c)** `feat: añadir login` — sigue el formato `tipo: descripción`.
+4. **c)** `git log` — muestra el historial de commits.
+5. **b)** Que Git aún no lo sigue y no registrará sus cambios hasta que lo añadas con `git add`.
