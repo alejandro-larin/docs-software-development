@@ -1073,3 +1073,49 @@ carpeta/*
 1. Crea un fichero `secreto.env` con un contenido cualquiera.
 2. Crea un `.gitignore` que ignore `*.env`.
 3. Ejecuta `git status` y confirma que `secreto.env` ya no aparece como *untracked*.
+
+---
+
+## `git diff`
+
+> [!NOTE]
+> Esta sección es una **referencia**: aprende a leer los cambios entre versiones.
+
+### Qué es
+
+**`git diff`** muestra las **diferencias** entre dos versiones del código. Es el comando con el que revisas exactamente qué líneas se han añadido, modificado o eliminado antes de hacer un commit.
+
+### Variantes principales
+
+```bash
+# Cambios sin preparar (working directory frente a staging)
+git diff
+
+# Cambios ya preparados (staging frente al último commit)
+git diff --staged
+
+# Entre dos commits
+git diff <hash1> <hash2>
+
+# Entre una rama y otra
+git diff main..feature
+```
+
+### Cómo leer la salida
+
+```diff
+diff --git a/hola.txt b/hola.txt
+index a1b2c3d..e4f5g6h 100644
+--- a/hola.txt
++++ b/hola.txt
+@@ -1 +1,2 @@
+ Hola mundo
++Más contenido nuevo
+```
+
+- Líneas que empiezan con `+` son **añadidas**.
+- Líneas que empiezan con `-` son **eliminadas**.
+- El bloque `@@ -1 +1,2 @@` indica la posición de los cambios.
+
+> [!TIP]
+> Para una comparación visual más amigable prueba `git diff --color` (activado por defecto en la mayoría de terminales) o `git diff --stat`, que resume qué ficheros han cambiado y cuántas líneas.
