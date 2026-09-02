@@ -1268,3 +1268,63 @@ git checkout v1.0.0
 
 > [!NOTE]
 > A diferencia de las ramas, los tags **no avanzan** con nuevos commits: quedan fijos apuntando al commit que marcaron.
+
+---
+
+## `git branch` y `git switch`
+
+> [!NOTE]
+> Esta sección es un **tutorial**: crea ramas y muévete entre ellas.
+
+### Qué es
+
+- **`git branch`**: administra las ramas del repositorio: las lista, las crea y las elimina.
+- **`git switch`**: cambia de rama. Es el comando moderno que sustituye a `git checkout` para cambiar de rama.
+
+### `git branch`
+
+```bash
+# Listar ramas (la activa lleva un asterisco)
+git branch
+
+# Crear una rama nueva (sin moverse a ella)
+git branch feature-login
+
+# Listar con detalle (último commit de cada una)
+git branch -v
+```
+
+### `git switch`
+
+```bash
+# Cambiar a una rama existente
+git switch feature-login
+
+# Crear una rama y moverse a ella de una vez
+git switch -c feature-login
+
+# Volver a una rama anterior
+git switch -
+```
+
+### Flujo típico
+
+```bash
+git switch main          # situarse en main
+git switch -c feature    # crearla y entrar en ella
+# ... trabajar ...
+git switch main          # volver a main
+```
+
+> [!WARNING]
+> No puedes cambiar de rama con cambios sin guardar. Antes de hacer `git switch`, haz commit, stash o descarta los cambios.
+
+> [!TIP]
+> El atajo `git switch -c` equivale a `git checkout -b`. Usa el que te resulte más cómodo.
+
+### Ejercicio
+
+1. Crea una rama `feature-ejercicio` con `git switch -c`.
+2. Ejecuta `git branch` y observa el asterisco.
+3. Haz un commit en esa rama.
+4. Vuelve a `main` y comprueba que el commit no está allí.
