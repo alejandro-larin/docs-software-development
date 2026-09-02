@@ -670,3 +670,56 @@ Una rama es, en realidad, un **puntero a un commit** (una instantánea del proye
 
 > [!WARNING]
 > No confundas rama con *fork*. Un *fork* es una copia del proyecto en **otro** repositorio; una rama vive **dentro** del mismo repositorio.
+
+---
+
+## Ejercicios prácticos
+
+> [!NOTE]
+> Esta sección es un **tutorial** práctico: una serie de ejercicios que repasan los comandos básicos visto hasta ahora. Empieza desde una carpeta vacía nueva.
+
+### Qué es
+
+Una colección de ejercicios guiados para que pongas en práctica lo aprendido. El objetivo es que te acostumbres a combinar los comandos básicos de Git sin miedo.
+
+### Ejercicio 1: Crea tu primer repositorio
+
+```bash
+mkdir mi-practica
+cd mi-practica
+git init
+```
+
+### Ejercicio 2: Primeros commits
+
+Crea un fichero `hola.txt`, añádelo al área de preparación y haz un commit:
+
+```bash
+echo "Hola mundo" > hola.txt
+git add hola.txt
+git commit -m "docs: añadir hola.txt"
+```
+
+### Ejercicio 3: Observa el historial
+
+```bash
+git status
+git log --oneline
+```
+
+¿Cuántos commits aparecen? deberías ver el que acabas de crear.
+
+### Ejercicio 4: Modifica y registra
+
+Abre `hola.txt`, añade una segunda línea, y vuelve a preparar y confirmar el cambio:
+
+```bash
+git add .
+git commit -m "docs: ampliar hola.txt"
+git log --oneline
+```
+
+### Consejos
+
+> [!TIP]
+> Haz un commit tras cada cambio pequeño. Es más fácil volver atrás cuando la historia está bien troceada.
