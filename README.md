@@ -1373,3 +1373,65 @@ git branch --no-merged
 
 > [!TIP]
 > Usa `git merge --no-ff` si quieres forzar siempre un commit de fusión, útil para dejar claro en el historial que había una rama.
+
+---
+
+## Resolución de conflictos en Git
+
+> [!NOTE]
+> Esta sección es un **how-to**: pasos para resolver conflictos sin miedo.
+
+### Qué es
+
+Un **conflicto** ocurre cuando un `merge` (o un rebase) no puede unir automáticamente cambios de dos ramas porque **ambas modificaron las mismas líneas** de un fichero. Git te pide que decidas qué versión queda.
+
+### Cuándo aparece
+
+- Al hacer `git merge` o `git pull` cuando toca las mismas zonas del código.
+- Al querer aplicar cambios que se solapan.
+
+### Cómo detectarlo
+
+```bash
+git status
+```
+
+```text
+both modified:   index.html
+```
+
+Y en el fichero aparecen marcadores de conflicto:
+
+```diff
+<<<<<<< HEAD
+versión de la rama actual
+=======
+versión de la otra rama
+>>>>>>> feature-login
+```
+
+### Pasos para resolverlo
+
+1. **Abre** el fichero con tu editor.
+2. **Edita** el bloque: conserva lo que quieras de cada parte y elimina los marcadores `<<<<<<<`, `=======` y `>>>>>>>`.
+3. **Añade** el fichero resuelto al área de preparación:
+
+```bash
+git add index.html
+```
+
+4. **Completa** el merge:
+
+```bash
+git commit
+```
+
+Git, el mensaje de commit de fusión vendrá ya preparado.
+
+### Consejos
+
+> [!TIP]
+> Antes de un merge, haz `git status` y asegúrate de que no tienes cambios sin guardar. Y no temas los conflictos: son parte normal del trabajo en equipo.
+
+> [!WARNING]
+> No resuelvas un conflicto eliminando sin más un lado. Lee ambos cambios y entiende cuál es el correcto, o puedes perder código valioso.
