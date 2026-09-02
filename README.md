@@ -1498,3 +1498,52 @@ git stash drop
 
 > [!TIP]
 > Aplica un stash concreto indicando su nombre de la lista: `git stash apply stash@{1}`.
+
+---
+
+## Reintegración de ramas en Git
+
+> [!NOTE]
+> Esta sección es un **how-to**: estrategias para volver a unir ramas con `main`.
+
+### Qué es
+
+La **reintegración** es el proceso de traer los cambios de una rama de desarrollo de vuelta a la rama principal (`main`), una vez que la funcionalidad está terminada y probada. Es la parte final del trabajo con ramas.
+
+### Estrategias para reintegrar
+
+**1. Merge directo**
+
+```bash
+git switch main
+git merge feature-login
+```
+
+**2. Merge con `--no-ff`** (siempre crea commit de fusión)
+
+```bash
+git merge --no-ff feature-login
+```
+
+**3. Rebase antes de merge** (historial lineal)
+
+Reescribe los commits de la rama sobre `main` y después haz un fast-forward:
+
+```bash
+git switch feature-login
+git rebase main
+git switch main
+git merge feature-login
+```
+
+### Cuándo usar cada una
+
+- **Merge directo**: sencillo, conserva la historia tal cual.
+- **`--no-ff`**: claro en equipos, deja constancia del momento de integración.
+- **Rebase**: historial lineal y limpio, ideal para unificar la rama con lo último de `main`. Úsalo solo en ramas que no compartas con otros.
+
+> [!WARNING]
+> El **rebase** reescribe la historia. Nunca hagas rebase de una rama que ya esté publicada y compartida; en su lugar usa `merge`.
+
+> [!TIP]
+> Antes de reintegrar, verifica que los tests pasan y que tu rama está al día con `main` para reducir conflictos.
