@@ -629,3 +629,44 @@ git status
 2. Ejecuta `git init`.
 3. Ejecuta `git status` y observa el mensaje.
 4. Escribe `ls -a` (Linux/macOS) o `dir /a` (Windows) para ver la carpeta `.git`.
+
+---
+
+## Ramas en Git
+
+> [!NOTE]
+> Esta sección es una **explicación**: entiende el concepto antes de usar los comandos.
+
+### Qué es
+
+Una **rama** (branch) es una línea de trabajo independiente dentro de un repositorio. Imagina el historial de tu proyecto como un árbol: el tronco principal recibe el nombre de `main` (antes se llamaba `master`), y de él pueden salir ramas secundarias.
+
+Cada rama tiene su propia versión del código. Puedes trabajar en una rama sin afectar a lo que hay en `main` o en otras ramas, y más adelante unirlas de nuevo.
+
+Cuando creas un repositorio, Git crea automáticamente la rama por defecto, normalmente `main`.
+
+### Cuándo usarlo
+
+- Para **desarrollar una funcionalidad nueva** sin romper lo que ya funciona.
+- Para **experimentar** con ideas y descartarlas sin consecuencias.
+- Para que **varias personas** trabajen a la vez en el mismo proyecto sin pisarse.
+
+### Cómo funcionan las ramas por dentro
+
+Una rama es, en realidad, un **puntero a un commit** (una instantánea del proyecto). Cuando haces un commit nuevo en la rama activa, el puntero avanza. El puntero que marca en qué rama te encuentras ahora se llama `HEAD`.
+
+```text
+      main
+       │
+       ●───●───●───●  ← historia compartida
+                      │
+                      ●───●  ← rama feature (nueva funcionalidad)
+```
+
+### Consejos
+
+> [!TIP]
+> La rama `main` se considera el código "estable" que debería funcionar siempre. Trata de no romperla: haz tus desarrollos en ramas aparte.
+
+> [!WARNING]
+> No confundas rama con *fork*. Un *fork* es una copia del proyecto en **otro** repositorio; una rama vive **dentro** del mismo repositorio.
